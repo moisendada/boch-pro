@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bureau d'Étude Technique</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="conteneur">
+    
+    <!-- BARRE DE STATUT SUPÉRIEURE -->
+    <div id="barre-info" class="barre-statut cache">
+      <span id="info-eleve">Élève</span>
+      <span id="info-statut" class="badge">ESSAI</span>
+    </div>
+
+    <!-- ÉCRAN 1 : CONNEXION & INSCRIPTION -->
+    <div id="ecran-auth" class="carte">
+      <h1>Bureau d'Étude Technique</h1>
+      <p>Plateforme d'entraînement et d'évaluation rigoureuse.</p>
+      
+      <div id="bloc-connexion">
+        <h3>Accès Élève</h3>
+        <input type="text" id="input-code" placeholder="Entre ton Code Unique (ex: 1F3-4821)">
+        <button onclick="seConnecter()">Entrer en salle d'étude</button>
+        <button class="contour" onclick="basculerAuth('inscription')">Nouvel élève (S'inscrire)</button>
+        <button class="secondaire" onclick="basculerAuth('oubli')">Code oublié ?</button>
+      </div>
+
+      <div id="bloc-inscription" class="cache">
+        <h3>Inscription Nouvelle</h3>
+        <input type="text" id="reg-nom" placeholder="Nom et Prénom complets">
+        <input type="text" id="reg-pseudo" placeholder="Pseudo (ex: Tesla_237)">
+        <select id="reg-filiere">
+          <option value="CAP_ELEC">CAP Électricité</option>
+          <option value="1ERE_F3">Première F3 (Électrotechnique)</option>
+          <option value="4EME_MECA">4ème Année Mécanique</option>
+        </select>
+        <input type="tel" id="reg-whatsapp" placeholder="Numéro WhatsApp (ex: 690000000)">
+        <button onclick="sInscrire()">Générer mon Code d'Accès</button>
+        <button class="secondaire" onclick="basculerAuth('connexion')">Retour à la connexion</button>
+      </div>
+
+      <div id="bloc-oubli" class="cache">
+        <h3>Récupération de Code</h3>
+        <input type="tel" id="recup-whatsapp" placeholder="Numéro WhatsApp utilisé à l'inscription">
+        <button onclick="recupererMonCode()">Retrouver mon code</button>
+        <button class="secondaire" onclick="basculerAuth('connexion')">Retour</button>
+      </div>
+
+      <div id="msg-auth" class="alerte cache"></div>
+    </div>
+
+    <!-- ÉCRAN 2 : ACCUEIL MATIÈRES -->
+    <div id="ecran-matieres" class="carte cache">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h2>Mes Matières</h2>
+        <button class="secondaire" style="width:auto; padding:6px 12px;" onclick="synchroniserCours()">Actualiser</button>
+      </div>
+      <div id="alerte-paiement" class="alerte erreur cache">
+        Mode ESSAI : Seul le Chapitre 1 est accessible.
+        <button style="margin-top:8px;" onclick="contacterPourPayer()">Débloquer tout le programme</button>
+      </div>
+      <div id="liste-matieres" class="grille-matieres"></div>
+    </div>
+
+    <!-- ÉCRAN 3 : LISTE DES CHAPITRES -->
+    <div id="ecran-chapitres" class="carte cache">
+      <button class="secondaire" style="width:auto; padding:6px 12px;" onclick="afficherEcran('ecran-matieres')">← Retour aux matières</button>
+      <h2 id="titre-matiere-active" style="margin-top:10px;">Matière</h2>
+      <div id="liste-chapitres" class="grille-matieres"></div>
+    </div>
+
+    <!-- ÉCRAN 4 : BUREAU D'ÉTUDE (FICHE + EXERCICES) -->
+    <div id="ecran-etude" class="carte cache">
+      <button class="secondaire" style="width:auto; padding:6px 12px;" onclick="afficherEcran('ecran-chapitres')">← Quitter le chapitre</button>
+      <h2 id="titre-chapitre-actif" style="margin-top:10px;">Chapitre</h2>
+      
+      <div style="background:#f1f5f9; padding:15px; border-left:4px solid var(--primaire); margin-bottom:20px;">
+        <strong>Fiche Mémo & Formules :</strong>
+        <p id="contenu-fiche-memo" style="white-space:pre-line; margin-bottom:0;"></p>
+      </div>
+
+      <h3>Exercices d'Application</h3>
+      <div id="zone-exercices"></div>
+      
+      <button class="contour" style="margin-top:20px;" onclick="envoyerBrouillonWhatsApp()">Envoyer photo de mon brouillon au Prof</button>
+    </div>
+
+  </div>
+
+  <!-- CHARGEMENT DES BRIQUES MODULAIRES -->
+  <script src="config_front.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

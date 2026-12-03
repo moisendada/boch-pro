@@ -1,0 +1,30 @@
+:root {
+  --fond: #f8fafc;
+  --carte: #ffffff;
+  --texte: #0f172a;
+  --primaire: #0f766e;
+  --bordure: #cbd5e1;
+  --erreur: #dc2626;
+  --succes: #15803d;
+}
+
+* { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+body { background: var(--fond); color: var(--texte); margin: 0; padding: 15px; line-height: 1.5; }
+.conteneur { max-width: 650px; margin: 0 auto; }
+.carte { background: var(--carte); border: 1px solid var(--bordure); border-radius: 6px; padding: 20px; margin-bottom: 15px; }
+h1, h2, h3 { margin-top: 0; color: var(--texte); }
+.barre-statut { display: flex; justify-content: space-between; background: #e2e8f0; padding: 10px 15px; border-radius: 4px; font-size: 0.9rem; font-weight: bold; margin-bottom: 15px; }
+input, select, textarea { width: 100%; padding: 10px; margin: 8px 0 15px 0; border: 1px solid var(--bordure); border-radius: 4px; font-size: 1rem; }
+button { background: var(--primaire); color: white; border: none; padding: 12px 18px; border-radius: 4px; font-size: 1rem; cursor: pointer; width: 100%; font-weight: bold; margin-bottom: 8px; }
+button:hover { opacity: 0.9; }
+button.secondaire { background: #475569; }
+button.contour { background: transparent; color: var(--primaire); border: 1px solid var(--primaire); }
+.cache { display: none !important; }
+.badge { display: inline-block; padding: 3px 8px; font-size: 0.8rem; border-radius: 4px; background: #fef3c7; color: #92400e; font-weight: bold; }
+.badge.paye { background: #dcfce7; color: #166534; }
+.grille-matieres { display: grid; grid-template-columns: 1fr; gap: 10px; }
+.item-liste { border: 1px solid var(--bordure); padding: 12px; border-radius: 4px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+.item-liste:hover { border-color: var(--primaire); background: #f1f5f9; }
+.alerte { padding: 10px; border-radius: 4px; margin-top: 10px; font-weight: bold; }
+.alerte.erreur { background: #fee2e2; color: var(--erreur); }
+.alerte.succes { background: #dcfce7; color: var(--succes); }
